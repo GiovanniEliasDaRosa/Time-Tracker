@@ -97,6 +97,11 @@ class TabManager {
 
       // Last url is a valid site, and we have in the array
       if (this.last.url != null && session_tab != null) {
+        // As Firefox may duplicate event tabs, avoid ending the same session twice
+        if (!session_tab || session_tab.startTime == null) {
+          return;
+        }
+
         session_tab.ellapsedTime += Date.now() - session_tab.startTime;
         session_tab.startTime = null;
       }
@@ -115,6 +120,12 @@ class TabManager {
       // Last url is a valid site
       if (this.last.url != null) {
         let session_tab = this.sessionDomains[this.lastDomainIndex];
+
+        // As Firefox may duplicate event tabs, avoid ending the same session twice
+        if (!session_tab || session_tab.startTime == null) {
+          return;
+        }
+
         session_tab.ellapsedTime += Date.now() - session_tab.startTime;
         session_tab.startTime = null;
       }
@@ -129,6 +140,12 @@ class TabManager {
       // Last url is a valid site
       if (this.last.url != null) {
         let session_tab = this.sessionDomains[this.lastDomainIndex];
+
+        // As Firefox may duplicate event tabs, avoid ending the same session twice
+        if (!session_tab || session_tab.startTime == null) {
+          return;
+        }
+
         session_tab.ellapsedTime += Date.now() - session_tab.startTime;
         session_tab.startTime = null;
       }
