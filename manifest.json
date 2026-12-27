@@ -13,6 +13,7 @@
       "js/shared/functions.js",
       "js/shared/Storage.js",
       "js/shared/MessageManager.js",
+      "js/background/whatsNew.js",
       "js/background/TabManager.js",
       "js/background/MessageInterface.js",
       "js/background/Background.js",

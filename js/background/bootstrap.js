@@ -22,6 +22,7 @@ const configurations_default = {
     timeBetween: 30,
     showTopThree: true,
   },
+  notifyUpdates: true,
   newDayStart: {
     hour: 0,
     side: "",

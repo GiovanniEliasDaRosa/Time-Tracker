@@ -196,10 +196,46 @@ class Background extends MessageInterface {
 
   // On update or first install of the extension
   handleInstalled(details) {
-    // Fist install on this browser
-    if (details.reason == "install") {
-      this.firstInstall = true;
+    switch (details.reason) {
+      case "install":
+        // Fist install on this browser
+        this.firstInstall = true;
+        break;
+
+      case "update":
+        this.handleUpdate();
+        break;
     }
+  }
+
+  async handleUpdate() {
+    const version = browser.runtime.getManifest().version;
+    const update = whatsNew[version];
+
+    // If no update message is configured for this update version
+    if (!update) return;
+
+    // Store the value in storage so pages know that an update arrived
+    await Storage.set("pendingWhatsNew", version);
+
+    // If the user don't wants to be notified of updates
+    if (configurations.notifyUpdates !== true) return;
+
+    browser.browserAction.setBadgeText({ text: "NEW" });
+    browser.browserAction.setBadgeBackgroundColor({ color: "#004f93" });
+    browser.browserAction.setBadgeTextColor({ color: "hsl(0, 0%, 100%)" });
+
+    console.log(browser.runtime.getManifest().version);
+
+    browser.notifications.create({
+      type: "basic",
+      iconUrl: browser.runtime.getURL("assets/icons/icon.png"),
+      title: "Time Tracker Updated",
+      message: "See what's new in the options menu",
+    });
+
+    // todo: remove the badge after some "ok" is done by the user
+    // browser.browserAction.setBadgeText({ text: "" });
   }
 
   // On idle changed state
