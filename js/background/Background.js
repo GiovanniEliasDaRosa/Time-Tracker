@@ -215,11 +215,14 @@ class Background extends MessageInterface {
     // If no update message is configured for this update version
     if (!update) return;
 
-    // Store the value in storage so pages know that an update arrived
-    await Storage.set("pendingWhatsNew", version);
-
     // If the user don't wants to be notified of updates
-    if (configurations.notifyUpdates !== true) return;
+    if (configurations.notifyUpdates !== true) {
+      // Remove completely the visual indicatiors
+      await Storage.delete("pending_whats_new");
+    }
+
+    // Store the value in storage so pages know that an update arrived
+    await Storage.set("pending_whats_new", version);
 
     browser.browserAction.setBadgeText({ text: "NEW" });
     browser.browserAction.setBadgeBackgroundColor({ color: "#004f93" });
@@ -233,9 +236,6 @@ class Background extends MessageInterface {
       title: "Time Tracker Updated",
       message: "See what's new in the options menu",
     });
-
-    // todo: remove the badge after some "ok" is done by the user
-    // browser.browserAction.setBadgeText({ text: "" });
   }
 
   // On idle changed state
