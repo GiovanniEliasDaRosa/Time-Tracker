@@ -14,6 +14,9 @@ let template_timer_invalid = document.querySelector("#template_timer_invalid");
 let template_timer_no_data = document.querySelector("#template_timer_no_data");
 let template_timer_filter = document.querySelector("#template_timer_filter");
 
+let updated_extension = document.querySelector(".updated_extension");
+let updated_extension_ok_button = document.querySelector("#updated_extension_ok_button");
+
 const timers = {
   day: new DailyManager(document.querySelector(".timer[data-type='day']")),
   week: new WeeklyManager(document.querySelector(".timer[data-type='week']")),
@@ -93,17 +96,45 @@ async function main() {
   link_dates.startup();
 
   // Tutorial handling
-  let data_url = hash.match("(.*)=(.*)");
-  if (data_url != null) {
-    if (data_url[2] == "true" && data_url[1] == "show_tutorial") {
-      tutorial.active = true;
-      tutorial.class = new Tutorial();
+  const pairs = [...hash.matchAll(/([^=&]+)=([^=&]+)/g)].map(([_, key, value]) => ({
+    key,
+    value,
+  }));
+
+  // If no hash passed
+  if (pairs == null) return;
+
+  pairs.forEach((item) => {
+    if (item.value == "false") return;
+
+    switch (item.key) {
+      case "show_tutorial":
+        tutorial.active = true;
+        tutorial.class = new Tutorial();
+        break;
+      case "updated_extension":
+        updated_extension.enable();
+      default:
+        break;
     }
-  }
+  });
 }
 
 main();
 
 document.querySelector("#configurations_button").onclick = (e) => {
   handleExtensionTab("options/options.html", e);
+};
+
+updated_extension_ok_button.onclick = async () => {
+  // Hide the release notes
+  updated_extension.disable();
+
+  window.location.hash = "";
+
+  // Remove visual if got here by the notification
+  browser.browserAction.setBadgeText({ text: "" });
+
+  // Remove from storage
+  await Storage.delete("pending_whats_new");
 };
