@@ -230,11 +230,11 @@ class Background extends MessageInterface {
 
     console.log(browser.runtime.getManifest().version);
 
-    browser.notifications.create({
+    browser.notifications.create(`update-${crypto.randomUUID()}`, {
       type: "basic",
       iconUrl: browser.runtime.getURL("assets/icons/icon.png"),
       title: "Time Tracker Updated",
-      message: "See what's new in the options menu",
+      message: "See what's new, click to view the update.\n\nManage update alerts in Settings.",
     });
   }
 
@@ -266,7 +266,7 @@ class Background extends MessageInterface {
       }
     }
 
-    browser.notifications.create({
+    browser.notifications.create(`time-spent-${crypto.randomUUID()}`, {
       type: "basic",
       iconUrl: browser.runtime.getURL("assets/icons/icon.png"),
       title: `Time Tracker ${formatTime(tracking_time.totalTime).timeString}`,
@@ -275,8 +275,12 @@ class Background extends MessageInterface {
   }
 
   // ON clicking in notification popup
-  handleNotificationClick() {
-    handleExtensionTab("summary/summary.html", null, false);
+  handleNotificationClick(notificationId) {
+    if (notificationId.startsWith("time-spent-")) {
+      handleExtensionTab("summary/summary.html", null, false);
+    } else if (notificationId.startsWith("update-")) {
+      handleExtensionTab("summary/summary.html#updated_extension=true", null, false);
+    }
   }
 
   // MARK: New day Start

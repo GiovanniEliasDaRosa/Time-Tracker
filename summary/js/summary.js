@@ -114,6 +114,9 @@ async function main() {
         break;
       case "updated_extension":
         updated_extension.enable();
+
+        // Remove visual if got here by the notification
+        browser.browserAction.setBadgeText({ text: "" });
       default:
         break;
     }
@@ -131,9 +134,6 @@ updated_extension_ok_button.onclick = async () => {
   updated_extension.disable();
 
   window.location.hash = "";
-
-  // Remove visual if got here by the notification
-  browser.browserAction.setBadgeText({ text: "" });
 
   // Remove from storage
   await Storage.delete("pending_whats_new");
