@@ -1,7 +1,9 @@
 class Tutorial {
-  constructor() {
+  constructor(closeTutorial) {
     this.element = document.querySelector("#tutorial");
     this.element.enable();
+
+    this.closeTutorial = closeTutorial;
 
     this.main = document.querySelector("main");
 
@@ -302,7 +304,7 @@ You can restart the tutorial anytime by going to:
   }
 
   async tutorialComplete(message = true) {
-    window.location.hash = "";
+    this.closeTutorial();
 
     // Enable clicking or focusing on elements on the main
     this.main.enable(false);

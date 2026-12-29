@@ -14,9 +14,6 @@ let template_timer_invalid = document.querySelector("#template_timer_invalid");
 let template_timer_no_data = document.querySelector("#template_timer_no_data");
 let template_timer_filter = document.querySelector("#template_timer_filter");
 
-let updated_extension = document.querySelector(".updated_extension");
-let updated_extension_ok_button = document.querySelector("#updated_extension_ok_button");
-
 const timers = {
   day: new DailyManager(document.querySelector(".timer[data-type='day']")),
   week: new WeeklyManager(document.querySelector(".timer[data-type='week']")),
@@ -24,6 +21,8 @@ const timers = {
 };
 
 const link_dates = new LinkDates();
+
+const route_handler = new RouteHandler();
 
 // Filter
 window.onresize = () => {
@@ -65,14 +64,6 @@ window.onclick = (e) => {
   }
 };
 
-// Tutorial
-let hash = window.location.hash.slice(1);
-
-let tutorial = {
-  active: false,
-  class: null,
-};
-
 // Main startup
 async function main() {
   let response = await MessageManager.send({
@@ -95,46 +86,12 @@ async function main() {
 
   link_dates.startup();
 
-  // Tutorial handling
-  const pairs = [...hash.matchAll(/([^=&]+)=([^=&]+)/g)].map(([_, key, value]) => ({
-    key,
-    value,
-  }));
-
-  // If no hash passed
-  if (pairs == null) return;
-
-  pairs.forEach((item) => {
-    if (item.value == "false") return;
-
-    switch (item.key) {
-      case "show_tutorial":
-        tutorial.active = true;
-        tutorial.class = new Tutorial();
-        break;
-      case "updated_extension":
-        updated_extension.enable();
-
-        // Remove visual if got here by the notification
-        browser.browserAction.setBadgeText({ text: "" });
-      default:
-        break;
-    }
-  });
+  // Handle routes, like see tutorial or release notes
+  route_handler.updateRoute();
 }
 
 main();
 
 document.querySelector("#configurations_button").onclick = (e) => {
   handleExtensionTab("options/options.html", e);
-};
-
-updated_extension_ok_button.onclick = async () => {
-  // Hide the release notes
-  updated_extension.disable();
-
-  window.location.hash = "";
-
-  // Remove from storage
-  await Storage.delete("pending_whats_new");
 };
