@@ -3,6 +3,7 @@ class Notifications {
     this.enabled = false;
     this.timeBetween = 0;
     this.showTopThree = false;
+    this.notifyUpdates = true;
 
     this.waitSaveTimeout = "";
     this.waitUpdateTimeouts = {
@@ -11,19 +12,27 @@ class Notifications {
     };
 
     this.element = document.querySelector(".section_options.notifications");
+    this.notificationsWrapper = this.element.querySelector(".notifications_wrapper");
 
     this.moreOptionsElement = this.element.querySelector(".notifications_more_options");
     this.optionsElements = {
-      toggleEnableCheckbox: this.element.querySelector("#notifications_enable_checkbox"),
+      toggleEnableCheckbox: this.element.querySelector("#notifications_enable_time_spent"),
       timeBetweenInput: this.element.querySelector("#notifications_content_frequency"),
       showTopThreeCheckbox: this.element.querySelector("#notifications_content_checkbox"),
     };
+
+    this.updateNotifications = this.element.querySelector("#notifications_enable_time_update");
   }
 
   setup() {
     this.optionsElements.toggleEnableCheckbox.oninput = () => {
       this.enabled = this.optionsElements.toggleEnableCheckbox.checked;
       this.handleUpdate();
+      this.waitToSave();
+    };
+
+    this.updateNotifications.oninput = () => {
+      this.notifyUpdates = this.updateNotifications.checked;
       this.waitToSave();
     };
 
@@ -61,10 +70,13 @@ class Notifications {
     this.enabled = notifications.enabled ?? false;
     this.timeBetween = notifications.timeBetween ?? 0;
     this.showTopThree = notifications.showTopThree ?? false;
+    this.notifyUpdates = notifications.notifyUpdates ?? true;
 
     this.optionsElements.toggleEnableCheckbox.checked = this.enabled;
     this.optionsElements.timeBetweenInput.value = this.timeBetween;
     this.optionsElements.showTopThreeCheckbox.checked = this.showTopThree;
+
+    this.updateNotifications.checked = this.notifyUpdates;
 
     Validator.validate(this.optionsElements.timeBetweenInput, 1, 1440);
 
@@ -94,7 +106,7 @@ class Notifications {
 
   handleUpdate(animate = true) {
     this.waitUpdateTimeouts = animatorAnimate({
-      parent: this.element,
+      parent: this.notificationsWrapper,
       more: this.moreOptionsElement,
       enabled: this.enabled,
       timeout: this.waitUpdateTimeouts,
@@ -107,6 +119,7 @@ class Notifications {
       enabled: this.enabled,
       timeBetween: this.timeBetween,
       showTopThree: this.showTopThree,
+      notifyUpdates: this.notifyUpdates,
     };
 
     configurations = await Storage.set("configurations", configurations);

@@ -216,9 +216,10 @@ class Background extends MessageInterface {
     if (!update) return;
 
     // If the user don't wants to be notified of updates
-    if (configurations.notifyUpdates !== true) {
-      // Remove completely the visual indicatiors
+    if (configurations.notifications.notifyUpdates !== true) {
+      // Remove completely the visual indicator
       await Storage.delete("pending_whats_new");
+      return;
     }
 
     // Store the value in storage so pages know that an update arrived
@@ -227,8 +228,6 @@ class Background extends MessageInterface {
     browser.browserAction.setBadgeText({ text: "NEW" });
     browser.browserAction.setBadgeBackgroundColor({ color: "#004f93" });
     browser.browserAction.setBadgeTextColor({ color: "hsl(0, 0%, 100%)" });
-
-    console.log(browser.runtime.getManifest().version);
 
     browser.notifications.create(`update-${crypto.randomUUID()}`, {
       type: "basic",

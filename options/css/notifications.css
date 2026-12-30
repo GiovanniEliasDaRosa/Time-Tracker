@@ -1,3 +1,8 @@
 #notifications_content_frequency {
   width: calc(1.125em + 4ch + 1.125em + 0.5em);
 }
+
+.notifications_wrapper {
+  display: grid;
+  gap: inherit;
+}
