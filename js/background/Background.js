@@ -215,6 +215,9 @@ class Background extends MessageInterface {
     // If no update message is configured for this update version
     if (!update) return;
 
+    // If no title is defined, in which case just don't show anything
+    if (!update.title) return;
+
     // If the user don't wants to be notified of updates
     if (configurations.notifications.notifyUpdates !== true) {
       // Remove completely the visual indicator

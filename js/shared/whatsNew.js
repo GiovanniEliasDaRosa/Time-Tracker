@@ -1,6 +1,6 @@
 const whatsNew = {
-  "1.0.0": {
-    title: "Test update",
-    message: "This is a test update message",
+  "1.2.0": {
+    title: "",
+    message: "",
   },
 };
