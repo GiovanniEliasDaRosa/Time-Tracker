@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Time Tracker",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "A lightweight Firefox extension that records how much time you spend on websites with a quick popup, an options page for settings and data management, and a dashboard for time by site.",
   "permissions": ["tabs", "storage", "notifications", "idle"],
   "icons": {
@@ -10,10 +10,10 @@
   },
   "background": {
     "scripts": [
+      "js/shared/whatsNew.js",
       "js/shared/functions.js",
       "js/shared/Storage.js",
       "js/shared/MessageManager.js",
-      "js/background/whatsNew.js",
       "js/background/TabManager.js",
       "js/background/MessageInterface.js",
       "js/background/Background.js",
