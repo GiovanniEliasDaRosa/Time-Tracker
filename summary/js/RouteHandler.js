@@ -8,31 +8,23 @@ class RouteHandler {
       UPDATE: "updated_extension",
     };
 
-    // Release note update
-    this.updatedExtension = document.querySelector(".updated_extension");
-    this.updatedExtensionButton = this.updatedExtension.querySelector(
-      "#updated_extension_ok_button",
-    );
-
     // Tutorial
     this.tutorial = {
       active: false,
       class: null,
     };
 
-    this.updatedExtensionButton.onclick = this.closeReleaseNotes.bind(this);
+    // Release notes
+    this.releaseNotes = {
+      active: false,
+      class: null,
+    };
 
     window.addEventListener("hashchange", this.updateRoute.bind(this));
   }
 
-  async closeReleaseNotes() {
-    // Hide the release notes
-    this.updatedExtension.disable();
-
+  closeReleaseNotes() {
     this.removeRouteParam(this.route.UPDATE);
-
-    // Remove from storage
-    await Storage.delete("pending_whats_new");
   }
 
   closeTutorial() {
@@ -68,10 +60,9 @@ class RouteHandler {
           this.tutorial.class = new Tutorial(this.closeTutorial.bind(this));
           break;
         case this.route.UPDATE:
-          this.updatedExtension.enable();
-
-          // Remove visual if got here by the notification
-          browser.browserAction.setBadgeText({ text: "" });
+          this.releaseNotes.active = true;
+          this.releaseNotes.class = new ReleaseNotes(this.closeReleaseNotes.bind(this));
+          break;
         default:
           break;
       }

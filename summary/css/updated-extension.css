@@ -1,8 +1,5 @@
-.updated_extension {
-}
-
 .updated_extension_header,
-.updated_extension_body,
+.updated_extension_content,
 .updated_extension_option {
   display: flex;
   flex-direction: column;
