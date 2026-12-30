@@ -103,9 +103,17 @@ footer {
   width: 3em;
 }
 
-.footer_div_logo > p {
-  width: min-content;
+.footer_div_logo_message > p {
   font-weight: 700;
   font-size: 1em;
   letter-spacing: 0.125em;
+}
+
+.footer_div_logo_message {
+  display: grid;
+  gap: 0.25em;
+}
+
+.footer_div_version {
+  font-size: 0.9em;
 }

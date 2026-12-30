@@ -1,0 +1,12 @@
+.updated_extension_header,
+.updated_extension_content,
+.updated_extension_option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+
+.updated_extension_option {
+  gap: 0.5em;
+  align-items: flex-start;
+}

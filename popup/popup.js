@@ -10,24 +10,27 @@ let summary_button_time_total = summary_button.querySelector(".summary_button_ti
 let summary_button_progress = summary_button.querySelector(".summary_button_progress");
 let summary_button_progress_text = summary_button.querySelector(".summary_button_progress_text");
 let summary_button_progress_text_span = summary_button.querySelector(
-  ".summary_button_progress_text > span"
+  ".summary_button_progress_text > span",
 );
 
 // Rectangular progress bar
 let summary_button_progress_bar_rectangular = summary_button.querySelector(
-  ".summary_button_progress_bar_rectangular"
+  ".summary_button_progress_bar_rectangular",
 );
 let summary_button_progress_bar_rectangular_fill = summary_button.querySelector(
-  ".summary_button_progress_bar_rectangular_fill"
+  ".summary_button_progress_bar_rectangular_fill",
 );
 
 // Circular progress bar
 let summary_button_progress_bar_circular = summary_button.querySelector(
-  ".summary_button_progress_bar_circular"
+  ".summary_button_progress_bar_circular",
 );
 let summary_button_progress_bar_circular_svg_fill = summary_button.querySelector(
-  ".summary_button_progress_bar_circular_svg_fill"
+  ".summary_button_progress_bar_circular_svg_fill",
 );
+
+// Updates available
+let updated_extension = document.querySelector("#updated_extension");
 
 async function update_timer() {
   let response = await MessageManager.send({
@@ -47,7 +50,7 @@ async function update_timer() {
   // If the curent tab is a valid URL
   if (current_tab.url != null) {
     let current_tab_index = tracking_time_local.domains.findIndex(
-      (domain) => domain.url == current_tab.url
+      (domain) => domain.url == current_tab.url,
     );
     current_tab_time = tracking_time_local.domains[current_tab_index].time;
   }
@@ -94,7 +97,27 @@ summary_button.onclick = async () => {
   window.close();
 };
 
+updated_extension.onclick = async () => {
+  await handleExtensionTab("summary/summary.html#updated_extension=true", null, false);
+  window.close();
+};
+
 document.querySelector("#configurations_button").onclick = async () => {
   await handleExtensionTab("options/options.html", null, false);
   window.close();
 };
+
+async function showPendingUpdate() {
+  const version = await Storage.get("pending_whats_new");
+  if (!version) return;
+
+  const update = whatsNew[version];
+  if (!update) return;
+
+  // Show something visually
+  updated_extension.enable();
+
+  browser.browserAction.setBadgeText({ text: "" });
+}
+
+showPendingUpdate();

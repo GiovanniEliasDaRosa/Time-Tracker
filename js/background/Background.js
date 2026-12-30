@@ -196,10 +196,48 @@ class Background extends MessageInterface {
 
   // On update or first install of the extension
   handleInstalled(details) {
-    // Fist install on this browser
-    if (details.reason == "install") {
-      this.firstInstall = true;
+    switch (details.reason) {
+      case "install":
+        // Fist install on this browser
+        this.firstInstall = true;
+        break;
+
+      case "update":
+        this.handleUpdate();
+        break;
     }
+  }
+
+  async handleUpdate() {
+    const version = browser.runtime.getManifest().version;
+    const update = whatsNew[version];
+
+    // If no update message is configured for this update version
+    if (!update) return;
+
+    // If no title is defined, in which case just don't show anything
+    if (!update.title) return;
+
+    // If the user don't wants to be notified of updates
+    if (configurations.notifications.notifyUpdates !== true) {
+      // Remove completely the visual indicator
+      await Storage.delete("pending_whats_new");
+      return;
+    }
+
+    // Store the value in storage so pages know that an update arrived
+    await Storage.set("pending_whats_new", version);
+
+    browser.browserAction.setBadgeText({ text: "NEW" });
+    browser.browserAction.setBadgeBackgroundColor({ color: "#004f93" });
+    browser.browserAction.setBadgeTextColor({ color: "hsl(0, 0%, 100%)" });
+
+    browser.notifications.create(`update-${crypto.randomUUID()}`, {
+      type: "basic",
+      iconUrl: browser.runtime.getURL("assets/icons/icon.png"),
+      title: "Time Tracker Updated",
+      message: "See what's new, click to view the update.\n\nManage update alerts in Settings.",
+    });
   }
 
   // On idle changed state
@@ -230,7 +268,7 @@ class Background extends MessageInterface {
       }
     }
 
-    browser.notifications.create({
+    browser.notifications.create(`time-spent-${crypto.randomUUID()}`, {
       type: "basic",
       iconUrl: browser.runtime.getURL("assets/icons/icon.png"),
       title: `Time Tracker ${formatTime(tracking_time.totalTime).timeString}`,
@@ -239,8 +277,12 @@ class Background extends MessageInterface {
   }
 
   // ON clicking in notification popup
-  handleNotificationClick() {
-    handleExtensionTab("summary/summary.html", null, false);
+  handleNotificationClick(notificationId) {
+    if (notificationId.startsWith("time-spent-")) {
+      handleExtensionTab("summary/summary.html", null, false);
+    } else if (notificationId.startsWith("update-")) {
+      handleExtensionTab("summary/summary.html#updated_extension=true", null, false);
+    }
   }
 
   // MARK: New day Start

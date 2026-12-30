@@ -9,16 +9,20 @@
     <link rel="stylesheet" href="../css/icons.css" />
     <link rel="stylesheet" href="css/summary.css" />
     <link rel="stylesheet" href="css/timer.css" />
+    <link rel="stylesheet" href="css/updated-extension.css" />
 
+    <script src="../js/shared/whatsNew.js" defer="true"></script>
     <script src="../js/shared/functions.js" defer="true"></script>
     <script src="../js/shared/MessageManager.js" defer="true"></script>
     <script src="../js/shared/Validator.js" defer="true"></script>
     <script src="../js/shared/Storage.js" defer="true"></script>
+    <script src="js/RouteHandler.js" defer="true"></script>
     <script src="js/LinkDates.js" defer="true"></script>
     <script src="js/TimerManager.js" defer="true"></script>
     <script src="js/DailyManager.js" defer="true"></script>
     <script src="js/WeeklyManager.js" defer="true"></script>
     <script src="js/MonthlyManager.js" defer="true"></script>
+    <script src="js/ReleaseNotes.js" defer="true"></script>
     <script src="js/Tutorial.js" defer="true"></script>
     <script src="js/summary.js" defer="true"></script>
   </head>
@@ -57,6 +61,23 @@
       </header>
 
       <div id="main_content">
+        <div id="updated_extension" style="display: none" disabled="true" aria-disabled="true">
+          <div class="updated_extension_header">
+            <h2>What's new?</h2>
+            <p>Version <span class="updated_extension_version"></span></p>
+          </div>
+
+          <div class="updated_extension_content">
+            <h3 class="updated_extension_content_title"></h3>
+            <p class="updated_extension_content_body"></p>
+          </div>
+
+          <div class="updated_extension_option">
+            <p>You can change update notifications in Options</p>
+            <button id="updated_extension_ok_button">Got it</button>
+          </div>
+        </div>
+
         <div class="timer" data-type="day">
           <div class="timer_header">
             <div class="timer_header_head">
@@ -133,7 +154,16 @@
         <div class="footer_div">
           <div class="footer_div_logo">
             <img src="../assets/icons/icon.png" alt="Time Tracker Icon" />
-            <p>Time Tracker</p>
+            <div class="footer_div_logo_message">
+              <p>Time Tracker</p>
+              <a
+                href="#updated_extension=true"
+                aria-label="View Time Tracker release notes"
+                class="footer_div_version"
+              >
+                Version loading...
+              </a>
+            </div>
           </div>
         </div>
       </footer>

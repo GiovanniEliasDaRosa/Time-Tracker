@@ -22,6 +22,8 @@ const timers = {
 
 const link_dates = new LinkDates();
 
+const route_handler = new RouteHandler();
+
 // Filter
 window.onresize = () => {
   clearTimeout(update_filters_timeout);
@@ -62,14 +64,6 @@ window.onclick = (e) => {
   }
 };
 
-// Tutorial
-let hash = window.location.hash.slice(1);
-
-let tutorial = {
-  active: false,
-  class: null,
-};
-
 // Main startup
 async function main() {
   let response = await MessageManager.send({
@@ -92,14 +86,8 @@ async function main() {
 
   link_dates.startup();
 
-  // Tutorial handling
-  let data_url = hash.match("(.*)=(.*)");
-  if (data_url != null) {
-    if (data_url[2] == "true" && data_url[1] == "show_tutorial") {
-      tutorial.active = true;
-      tutorial.class = new Tutorial();
-    }
-  }
+  // Handle routes, like see tutorial or release notes
+  route_handler.updateRoute();
 }
 
 main();
@@ -107,3 +95,5 @@ main();
 document.querySelector("#configurations_button").onclick = (e) => {
   handleExtensionTab("options/options.html", e);
 };
+
+document.querySelector(".footer_div_version").innerText = "Version " + browser.runtime.getVersion();
