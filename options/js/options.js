@@ -97,3 +97,5 @@ async function updatedConfigurations(options_passed = {}) {
 }
 
 main();
+
+document.querySelector(".footer_div_version").innerText = "Version " + browser.runtime.getVersion();

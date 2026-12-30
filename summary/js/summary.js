@@ -95,3 +95,5 @@ main();
 document.querySelector("#configurations_button").onclick = (e) => {
   handleExtensionTab("options/options.html", e);
 };
+
+document.querySelector(".footer_div_version").innerText = "Version " + browser.runtime.getVersion();
