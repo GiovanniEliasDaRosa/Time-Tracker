@@ -11,12 +11,22 @@ class Themes {
     this.hue = this.element.querySelector("#theme_config_hue");
     this.separation = this.element.querySelector("#theme_config_separation");
 
-    this.colorWheelSvg = this.element.querySelector("#theme_more_options_svg");
-    this.svg = {
-      hue: this.colorWheelSvg.querySelector("#hue_rotation"),
-      complementary: this.colorWheelSvg.querySelector("#complementary_color"),
-      splitComplementaryColor1: this.colorWheelSvg.querySelector("#split_complementary_color_1"),
-      splitComplementaryColor2: this.colorWheelSvg.querySelector("#split_complementary_color_2"),
+    const wheel = this.element.querySelector("#theme_more_options_svg");
+
+    const getColorWheelElement = (id) => {
+      const element = wheel.querySelector(id);
+      return {
+        element,
+        line: element.querySelector(":nth-child(2)"),
+      };
+    };
+
+    this.colorWheel = {
+      svg: wheel,
+      hue: getColorWheelElement("#hue_rotation"),
+      complementary: getColorWheelElement("#complementary_color"),
+      split1: getColorWheelElement("#split_complementary_color_1"),
+      split2: getColorWheelElement("#split_complementary_color_2"),
     };
 
     this.advancedShowTimeout = "";
@@ -43,7 +53,8 @@ class Themes {
     this.hue.oninput = this.updateAdvancedThemeHue.bind(this);
     this.separation.oninput = this.updateAdvancedThemeSeparation.bind(this);
 
-    this.updateSVG();
+    this.updateHueColorWheel();
+    this.updateSeparationColorWheel();
   }
 
   updateValue(options_passed = {}) {
@@ -107,51 +118,48 @@ class Themes {
     // }
     // this.separation.value = calc;
     // document.querySelector(":root").style.setProperty("--separation", this.separation.value);
-    this.updateSVG();
+    this.updateHueColorWheel();
+    this.updateSeparationColorWheel();
   }
 
   updateAdvancedThemeSeparation() {
     document.querySelector(":root").style.setProperty("--separation", this.separation.value);
-    this.updateSVG();
+    this.updateSeparationColorWheel();
   }
 
-  updateSVG() {
-    function updateTransform(element, value) {
-      element.setAttribute("transform", `rotate(${value} 60 60)`);
-    }
+  updateTransform(element, angle) {
+    element.setAttribute("transform", `rotate(${angle} 60 60)`);
+  }
+  updateFill(element, color) {
+    element.setAttribute("fill", `hsl(${color}, 100%, 50%)`);
+  }
 
-    this.svg.hue.setAttribute("transform", `rotate(${Number(this.hue.value)} 60 60)`);
-    updateTransform(this.svg.complementary, Number(this.hue.value) + 180);
+  updateHueColorWheel() {
+    this.updateTransform(this.colorWheel.hue.element, Number(this.hue.value));
+    this.updateTransform(this.colorWheel.complementary.element, Number(this.hue.value) + 180);
 
-    this.svg.hue
-      .querySelector(":nth-child(2)")
-      .setAttribute("fill", `hsl(${Number(this.hue.value)}, 100%, 50%)`);
+    this.updateFill(this.colorWheel.hue.line, Number(this.hue.value));
+    this.updateFill(this.colorWheel.complementary.line, Number(this.hue.value) + 180);
+  }
 
-    this.svg.complementary
-      .querySelector(":nth-child(2)")
-      .setAttribute("fill", `hsl(${Number(this.hue.value) + 180}, 100%, 50%)`);
-
-    updateTransform(
-      this.svg.splitComplementaryColor1,
+  updateSeparationColorWheel() {
+    this.updateTransform(
+      this.colorWheel.split1.element,
       Number(this.hue.value) - Number(this.separation.value),
     );
-    updateTransform(
-      this.svg.splitComplementaryColor2,
+    this.updateTransform(
+      this.colorWheel.split2.element,
       Number(this.hue.value) - 180 - Number(this.separation.value),
     );
 
-    this.svg.splitComplementaryColor1
-      .querySelector(":nth-child(2)")
-      .setAttribute(
-        "fill",
-        `hsl(${Number(this.hue.value) - Number(this.separation.value)}, 100%, 50%)`,
-      );
-    this.svg.splitComplementaryColor2
-      .querySelector(":nth-child(2)")
-      .setAttribute(
-        "fill",
-        `hsl(${Number(this.hue.value) - 180 - Number(this.separation.value)}, 100%, 50%)`,
-      );
+    this.updateFill(
+      this.colorWheel.split1.line,
+      Number(this.hue.value) - Number(this.separation.value),
+    );
+    this.updateFill(
+      this.colorWheel.split2.line,
+      Number(this.hue.value) - 180 - Number(this.separation.value),
+    );
   }
 
   waitToSave() {
