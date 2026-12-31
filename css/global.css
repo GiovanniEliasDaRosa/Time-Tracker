@@ -20,11 +20,6 @@
   --secondary-1-color: hsl(calc(var(--hue) - var(--separation)) 100% 50%);
   --secondary-2-color: hsl(calc(var(--hue) - 180 - var(--separation)) 100% 50%);
   --complement-color: hsl(calc(var(--hue) + 180) 100% 50%);
-
-  /* Have the CSS below as a default to prevent flashing a white screen */
-  color-scheme: dark;
-  --theme: var(--dark);
-  --theme-inverse: var(--light);
 }
 
 :root[data-theme-dark="false"] {
