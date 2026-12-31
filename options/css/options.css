@@ -5,6 +5,10 @@
   transition-duration: 1s;
 }
 
+* {
+  scroll-margin-top: 1em;
+}
+
 main {
   --content-max-width: 120ch;
   --breakout-max-width: 130ch;
