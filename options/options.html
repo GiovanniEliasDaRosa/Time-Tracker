@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/options.css" />
     <link rel="stylesheet" href="css/notifications.css" />
     <link rel="stylesheet" href="css/new-day.css" />
+    <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/data.css" />
     <link rel="stylesheet" href="css/popup.css" />
     <link rel="stylesheet" href="css/idle.css" />
@@ -112,7 +113,7 @@
 
           <div class="section_options_options slider_options">
             <p>
-              Move left for hours before midnight (previus day).<br />
+              Move left for hours before midnight (previous day).<br />
               Move right for hours after midnight (next day).<br />
               Steps are 1 hour each.
             </p>
@@ -173,7 +174,7 @@
         <section class="section_options theme">
           <div class="section_options_header">
             <h2>Theme</h2>
-            <p>Select theme as dark/light mode</p>
+            <p>Customize appearance and color palette</p>
           </div>
 
           <div class="section_options_enable">
@@ -184,6 +185,64 @@
               id="dark_theme_toggle"
             />
             <label for="dark_theme_toggle">Dark mode</label>
+          </div>
+
+          <div class="section_options_enable">
+            <input
+              type="checkbox"
+              data-type="toggle"
+              name="advanced_theme_toggle"
+              id="advanced_theme_toggle"
+            />
+            <label for="advanced_theme_toggle">Advanced</label>
+          </div>
+
+          <div class="section_options_more theme_more_options">
+            <p>
+              <strong
+                >Custom values may reduce contrast and make errors harder to tell apart from success
+                states.</strong
+              >
+            </p>
+
+            <p class="theme_more_options_messages">
+              <span class="icons circle_exclamation error_message">Error message</span>
+              <span class="icons alert warn_message">Warn message</span>
+              <span class="icons thumbs_up success_message">Success message</span>
+            </p>
+
+            <div class="section_options_more_config">
+              <label for="theme_config_hue">
+                <span class="theme_config_hue_span_title">Hue (base color)</span>
+                Primary color for the theme
+              </label>
+
+              <div class="theme_config_hue_slider">
+                <input
+                  type="range"
+                  min="0"
+                  max="360"
+                  value="208"
+                  name="theme_config_hue"
+                  id="theme_config_hue"
+                />
+              </div>
+            </div>
+
+            <div class="section_options_more_config">
+              <label for="theme_config_separation">
+                <span class="theme_config_separation_span_title">Separation</span>
+                Hue offset from the base color
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="360"
+                value="45"
+                name="theme_config_separation"
+                id="theme_config_separation"
+              />
+            </div>
           </div>
         </section>
 
@@ -580,7 +639,7 @@
         <section class="section_options tutorial">
           <div class="section_options_header">
             <h2>Tutorial</h2>
-            <p>Lauch the tutorial again</p>
+            <p>Launch the tutorial again</p>
           </div>
 
           <div class="tutorial_options">
@@ -609,7 +668,7 @@
               </button>
             </div>
 
-            <!-- Tabs oppened by the buttons -->
+            <!-- Tabs opened by the buttons -->
             <div class="data_feedbacks" style="display: none" aria-disabled="true" disabled="true">
               <!-- Progress bar up top-->
               <div class="data_feedback_progress">

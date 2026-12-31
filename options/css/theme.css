@@ -1,0 +1,59 @@
+.theme_more_options_messages {
+  display: flex;
+  gap: 1em;
+}
+
+.theme_more_options_warning::before,
+.theme_more_options_warning {
+  color: var(--options-data-feedbacks-step-no-undo-color);
+}
+
+.theme_config_hue_slider {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  --pos: 57.77%;
+  margin-block: 0.5em;
+}
+
+.theme_config_hue_slider #theme_config_hue {
+  height: 1em;
+}
+
+.theme_config_hue_slider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(in hsl longer hue to right, red, red);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 0.5em;
+}
+
+.theme_config_hue_slider::after {
+  content: "";
+  position: absolute;
+  left: var(--pos);
+  width: 2em;
+  height: 2em;
+  top: 0;
+  pointer-events: none;
+
+  background-color: hsl(var(--hue), 100%, 50%);
+  border: solid 0.25em var(--theme);
+  z-index: 2;
+  border-radius: 50%;
+  transition:
+    border-radius 0.5s,
+    scale 0.5s,
+    width 0.5s;
+  box-shadow: 0 0 0 0.25em var(--theme-inverse);
+
+  transform-origin: 50% 50%;
+  translate: -50% -25%;
+  rotate: 45deg;
+}
+
+.theme_config_hue_slider:has(:active, :focus-visible)::after {
+  border-radius: 0;
+}

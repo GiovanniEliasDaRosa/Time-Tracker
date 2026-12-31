@@ -472,6 +472,11 @@
   color: var(--options-data-feedbacks-step-warning-message-color);
 }
 
-:is(.error_message, .warn_message) * {
+.success_message,
+.success_message::before {
+  color: var(--options-data-feedbacks-step-thumbs-up-text-color);
+}
+
+:is(.error_message, .warn_message, .success_message) * {
   color: inherit;
 }
