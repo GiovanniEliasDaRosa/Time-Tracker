@@ -6,9 +6,19 @@ class Themes {
 
     this.advancedThemeToggle = this.element.querySelector("#advanced_theme_toggle");
     this.moreOptions = this.element.querySelector(".theme_more_options");
+
     this.hueSlider = this.element.querySelector(".theme_config_hue_slider");
     this.hue = this.element.querySelector("#theme_config_hue");
     this.separation = this.element.querySelector("#theme_config_separation");
+
+    this.colorWheelSvg = this.element.querySelector("#theme_more_options_svg");
+    this.svg = {
+      hue: this.colorWheelSvg.querySelector("#hue_rotation"),
+      complementary: this.colorWheelSvg.querySelector("#complementary_color"),
+      splitComplementaryColor1: this.colorWheelSvg.querySelector("#split_complementary_color_1"),
+      splitComplementaryColor2: this.colorWheelSvg.querySelector("#split_complementary_color_2"),
+    };
+
     this.advancedShowTimeout = "";
 
     this.waitSaveTimeout = null;
@@ -32,6 +42,8 @@ class Themes {
 
     this.hue.oninput = this.updateAdvancedThemeHue.bind(this);
     this.separation.oninput = this.updateAdvancedThemeSeparation.bind(this);
+
+    this.updateSVG();
   }
 
   updateValue(options_passed = {}) {
@@ -47,6 +59,8 @@ class Themes {
       this.toggle.checked = false;
       this.darkTheme = false;
     }
+
+    // SEE IF COLOR WHELL
 
     this.updateTheme(options);
   }
@@ -93,10 +107,51 @@ class Themes {
     // }
     // this.separation.value = calc;
     // document.querySelector(":root").style.setProperty("--separation", this.separation.value);
+    this.updateSVG();
   }
 
   updateAdvancedThemeSeparation() {
     document.querySelector(":root").style.setProperty("--separation", this.separation.value);
+    this.updateSVG();
+  }
+
+  updateSVG() {
+    function updateTransform(element, value) {
+      element.setAttribute("transform", `rotate(${value} 60 60)`);
+    }
+
+    this.svg.hue.setAttribute("transform", `rotate(${Number(this.hue.value)} 60 60)`);
+    updateTransform(this.svg.complementary, Number(this.hue.value) + 180);
+
+    this.svg.hue
+      .querySelector(":nth-child(2)")
+      .setAttribute("fill", `hsl(${Number(this.hue.value)}, 100%, 50%)`);
+
+    this.svg.complementary
+      .querySelector(":nth-child(2)")
+      .setAttribute("fill", `hsl(${Number(this.hue.value) + 180}, 100%, 50%)`);
+
+    updateTransform(
+      this.svg.splitComplementaryColor1,
+      Number(this.hue.value) - Number(this.separation.value),
+    );
+    updateTransform(
+      this.svg.splitComplementaryColor2,
+      Number(this.hue.value) - 180 - Number(this.separation.value),
+    );
+
+    this.svg.splitComplementaryColor1
+      .querySelector(":nth-child(2)")
+      .setAttribute(
+        "fill",
+        `hsl(${Number(this.hue.value) - Number(this.separation.value)}, 100%, 50%)`,
+      );
+    this.svg.splitComplementaryColor2
+      .querySelector(":nth-child(2)")
+      .setAttribute(
+        "fill",
+        `hsl(${Number(this.hue.value) - 180 - Number(this.separation.value)}, 100%, 50%)`,
+      );
   }
 
   waitToSave() {
