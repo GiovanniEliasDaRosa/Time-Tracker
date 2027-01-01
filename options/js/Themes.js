@@ -17,6 +17,7 @@ class Themes {
       const element = wheel.querySelector(id);
       return {
         element,
+        handle: element.querySelector(":nth-child(1)"),
         line: element.querySelector(":nth-child(2)"),
       };
     };
@@ -132,34 +133,40 @@ class Themes {
   }
   updateFill(element, color) {
     element.setAttribute("fill", `hsl(${color}, 100%, 50%)`);
+    element.setAttribute("stroke", `hsl(${color}, 80%, 20%)`);
+  }
+  updateStroke(element, color) {
+    element.setAttribute("stroke", `hsl(${color}, 80%, 20%)`);
   }
 
   updateHueColorWheel() {
-    this.updateTransform(this.colorWheel.hue.element, Number(this.hue.value));
-    this.updateTransform(this.colorWheel.complementary.element, Number(this.hue.value) + 180);
+    const computed = {
+      hue: Number(this.hue.value),
+      complementary: Number(this.hue.value) + 180,
+    };
+    this.updateTransform(this.colorWheel.hue.element, computed.hue);
+    this.updateTransform(this.colorWheel.complementary.element, computed.complementary);
 
-    this.updateFill(this.colorWheel.hue.line, Number(this.hue.value));
-    this.updateFill(this.colorWheel.complementary.line, Number(this.hue.value) + 180);
+    this.updateStroke(this.colorWheel.hue.handle, computed.hue);
+    this.updateStroke(this.colorWheel.complementary.handle, computed.complementary);
+
+    this.updateFill(this.colorWheel.hue.line, computed.hue);
+    this.updateFill(this.colorWheel.complementary.line, computed.complementary);
   }
 
   updateSeparationColorWheel() {
-    this.updateTransform(
-      this.colorWheel.split1.element,
-      Number(this.hue.value) - Number(this.separation.value),
-    );
-    this.updateTransform(
-      this.colorWheel.split2.element,
-      Number(this.hue.value) - 180 - Number(this.separation.value),
-    );
+    const computed = {
+      split1: Number(this.hue.value) - Number(this.separation.value),
+      split2: Number(this.hue.value) - 180 - Number(this.separation.value),
+    };
+    this.updateTransform(this.colorWheel.split1.element, computed.split1);
+    this.updateTransform(this.colorWheel.split2.element, computed.split2);
 
-    this.updateFill(
-      this.colorWheel.split1.line,
-      Number(this.hue.value) - Number(this.separation.value),
-    );
-    this.updateFill(
-      this.colorWheel.split2.line,
-      Number(this.hue.value) - 180 - Number(this.separation.value),
-    );
+    this.updateStroke(this.colorWheel.split1.handle, computed.split1);
+    this.updateStroke(this.colorWheel.split2.handle, computed.split2);
+
+    this.updateFill(this.colorWheel.split1.line, computed.split1);
+    this.updateFill(this.colorWheel.split2.line, computed.split2);
   }
 
   waitToSave() {
