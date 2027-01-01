@@ -42,6 +42,8 @@ async function main() {
   data_manager.setup();
   popup.setup().updateValue();
   idle.setup().updateValue();
+
+  document.querySelector(":target")?.scrollIntoView({ behavior: "instant" });
 }
 
 async function updatedConfigurations(options_passed = {}) {
@@ -76,11 +78,11 @@ async function updatedConfigurations(options_passed = {}) {
     const current_option = options_possible[i];
     i++;
 
-    // Gone thourgh all steps
+    // Gone thorough all steps
     if (i > options_possible.length) {
       data_manager.element.scrollIntoView({ behavior: "smooth", block: "center" });
 
-      // Prevent this cotinue running every 1.2 seconds
+      // Prevent this continue running every 1.2 seconds
       clearInterval(animate_update_config_interval);
       return;
     }

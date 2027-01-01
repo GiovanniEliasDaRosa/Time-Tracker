@@ -9,6 +9,11 @@
   scroll-margin-top: 1em;
 }
 
+*:target {
+  outline: max(0.25em, 0.25rem) solid hsl(from var(--focus-outline) h s l / 0.5);
+  outline-offset: 0em;
+}
+
 main {
   --content-max-width: 120ch;
   --breakout-max-width: 130ch;
