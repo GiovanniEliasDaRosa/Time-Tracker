@@ -21,6 +21,9 @@ class ReleaseNotes {
     const update = whatsNew[version];
     if (!update) return;
 
+    // If no title is defined, in which case just don't show anything
+    if (!update.title) return;
+
     this.element.enable();
 
     this.version.innerText = version;
